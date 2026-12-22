@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Student Placement Dashboard" icon-name="standard:education">
+        <div class="slds-p-around_medium">
+
+            <!-- New Job Application Form -->
+            <div class="slds-box slds-m-bottom_medium">
+                <h2 class="slds-text-heading_small slds-m-bottom_small">Apply for a Job</h2>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                        <lightning-combobox label="Student" value={selectedStudentId} placeholder="Select Student"
+                            options={studentOptions} onchange={handleStudentChange}>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                        <lightning-input label="Company Name" value={companyName}
+                            onchange={handleCompanyChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                        <lightning-input label="Role" value={role} onchange={handleRoleChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                        <lightning-input type="number" step="0.01" label="Min CGPA Required" value={minCgpa}
+                            onchange={handleCgpaChange}></lightning-input>
+                    </div>
+                </div>
+                <lightning-button label="Submit Application" variant="brand" onclick={handleSubmit}></lightning-button>
+            </div>
+
+            <!-- Job Applications Table -->
+            <h2 class="slds-text-heading_small slds-m-bottom_small">Job Applications</h2>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr>
+                        <th>App ID</th>
+                        <th>Student</th>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Min CGPA</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={applications} for:item="app">
+                        <tr key={app.Id}>
+                            <td>{app.Name}</td>
+                            <td>{app.studentName}</td>
+                            <td>{app.Company_Name__c}</td>
+                            <td>{app.Role__c}</td>
+                            <td>{app.Min_CGPA_Required__c}</td>
+                            <td>
+                                <lightning-combobox variant="label-hidden" value={app.Status__c} data-id={app.Id}
+                                    options={statusOptions} onchange={handleStatusChange}>
+                                </lightning-combobox>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+
+        </div>
+    </lightning-card>
+</template>
